@@ -1,0 +1,8 @@
+repository = "ch55secake/concerta"
+
+[artifacts]
+github_digests = true
+
+[artifacts.files]
+apple = "Concerta-aarch64.zip"
+intel = "Concerta-x86_64.zip"

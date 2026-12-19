@@ -99,20 +99,17 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Download release archives
-        uses: actions/download-artifact@v8
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: release-*
           path: dist
           merge-multiple: true
-
-      - name: Create tagged release
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ needs.prepare.outputs.tag }}
-        run: |
-          gh release create "$RELEASE_TAG" dist/*.zip \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "Concerta $RELEASE_TAG" \
-            --generate-notes \
-            --target "$GITHUB_SHA"
+      - uses: ch55secake/conflux@186b840c2b20c55af2e2f1f89441bd5905d24cf5
+        with:
+          tag: ${{ needs.prepare.outputs.tag }}
+          publish: 'true'
+          create-tag: 'true'
+          title: Concerta ${{ needs.prepare.outputs.tag }}
