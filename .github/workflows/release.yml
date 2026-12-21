@@ -98,6 +98,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -107,7 +108,9 @@ jobs:
           pattern: release-*
           path: dist
           merge-multiple: true
-      - uses: ch55secake/conflux@186b840c2b20c55af2e2f1f89441bd5905d24cf5
+      - uses: ch55secake/conflux@4126024ca79e6bde9128628c9603655a29005615
+        env:
+          CONFLUX_RESONANCE_PROJECT: concerta
         with:
           tag: ${{ needs.prepare.outputs.tag }}
           publish: 'true'
